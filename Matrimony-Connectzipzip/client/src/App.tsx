@@ -28,6 +28,8 @@ import AdminUsers from "@/pages/admin/users";
 import AdminReports from "@/pages/admin/reports";
 import AdminNotifications from "@/pages/admin/notifications";
 import AdminSettings from "@/pages/admin/settings";
+import PrivacyPolicy from "@/pages/privacy-policy";
+import TermsOfService from "@/pages/terms-of-service";
 import NotFound from "@/pages/not-found";
 // User app layout with sidebar
 function UserLayout({ children }: { children: React.ReactNode }) {
@@ -136,6 +138,8 @@ function Router() {
       <Route path="/" component={Landing} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
+      <Route path="/privacy" component={PrivacyPolicy} />
+      <Route path="/terms" component={TermsOfService} />
       <Route path="/admin/login" component={AdminLogin} />
 
       {/* User routes (protected) */}

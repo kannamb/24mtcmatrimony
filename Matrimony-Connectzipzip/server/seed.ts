@@ -5,7 +5,25 @@ import type { User, Interest, Match, Message } from "@shared/schema";
 
 export async function seedDatabase(storageIn: IStorage) {
   if (isFirebaseAdminReady()) {
-    console.log("[seed] FirestoreStorage detected — skipping seed data");
+    console.log("[seed] FirestoreStorage detected — ensuring admin user exists");
+    const existing = await storageIn.getAdminUser();
+    if (!existing) {
+      const adminUser = await storageIn.createUser({
+        phone: "+910000000000",
+        name: "Admin",
+        password: process.env.ADMIN_PASSWORD || "admin@123",
+        email: "admin@24manai.com",
+      } as any);
+      await storageIn.updateUser(adminUser.id, {
+        role: "admin",
+        plan: "gold",
+        isApproved: true,
+        isBlocked: false,
+      });
+      console.log("[seed] Admin user created in Firestore");
+    } else {
+      console.log("[seed] Admin user already exists in Firestore");
+    }
     return;
   }
   const storage = storageIn as MemStorage;

@@ -4,7 +4,7 @@ import {
   SidebarMenu, SidebarMenuItem, SidebarMenuButton,
   SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Users, Flag, Bell, LogOut, Shield } from "lucide-react";
+import { LayoutDashboard, Users, Flag, Bell, LogOut, Settings } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import logoPath from "@assets/24_Manai_Telugu_Chettiar_Matrimony_logos_1773042667859.png";
 
@@ -13,6 +13,7 @@ const adminNavItems = [
   { href: "/admin/users", icon: Users, label: "Users" },
   { href: "/admin/reports", icon: Flag, label: "Reports" },
   { href: "/admin/notifications", icon: Bell, label: "Notifications" },
+  { href: "/admin/settings", icon: Settings, label: "Settings" },
 ];
 
 export function AdminSidebar() {

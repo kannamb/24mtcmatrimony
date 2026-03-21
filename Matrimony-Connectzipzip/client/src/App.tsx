@@ -27,6 +27,7 @@ import AdminDashboard from "@/pages/admin/dashboard";
 import AdminUsers from "@/pages/admin/users";
 import AdminReports from "@/pages/admin/reports";
 import AdminNotifications from "@/pages/admin/notifications";
+import AdminSettings from "@/pages/admin/settings";
 import NotFound from "@/pages/not-found";
 // User app layout with sidebar
 function UserLayout({ children }: { children: React.ReactNode }) {
@@ -178,6 +179,9 @@ function Router() {
       </Route>
       <Route path="/admin/notifications">
         {() => <ProtectedAdminRoute component={AdminNotifications} />}
+      </Route>
+      <Route path="/admin/settings">
+        {() => <ProtectedAdminRoute component={AdminSettings} />}
       </Route>
 
       {/* 404 */}

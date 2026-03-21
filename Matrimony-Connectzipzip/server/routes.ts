@@ -131,16 +131,43 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         return res.status(400).json({ message: "Username and password required" });
       }
       const adminUsername = process.env.ADMIN_USERNAME || "admin";
-      const adminPassword = process.env.ADMIN_PASSWORD || "123456";
-      if (username !== adminUsername || password !== adminPassword) {
+      if (username !== adminUsername) {
         return res.status(401).json({ message: "Invalid admin credentials" });
       }
       const admin = await storage.getAdminUser();
       if (!admin) {
         return res.status(401).json({ message: "Admin account not found" });
       }
+      // Use password stored in DB if available, otherwise fall back to env var
+      const storedPassword = admin.password || process.env.ADMIN_PASSWORD || "123456";
+      if (password !== storedPassword) {
+        return res.status(401).json({ message: "Invalid admin credentials" });
+      }
       req.session.userId = admin.id;
       req.session.save(() => res.json(safeUser(admin)));
+    } catch (e: any) {
+      res.status(500).json({ message: e.message });
+    }
+  });
+
+  // Admin change password
+  app.put("/api/admin/change-password", requireAdmin, async (req, res) => {
+    try {
+      const { currentPassword, newPassword } = req.body;
+      if (!currentPassword || !newPassword) {
+        return res.status(400).json({ message: "Current and new password are required" });
+      }
+      if (newPassword.length < 6) {
+        return res.status(400).json({ message: "New password must be at least 6 characters" });
+      }
+      const admin = await storage.getAdminUser();
+      if (!admin) return res.status(404).json({ message: "Admin not found" });
+      const storedPassword = admin.password || process.env.ADMIN_PASSWORD || "123456";
+      if (currentPassword !== storedPassword) {
+        return res.status(401).json({ message: "Current password is incorrect" });
+      }
+      await storage.updateUser(admin.id, { password: newPassword });
+      res.json({ success: true, message: "Password changed successfully" });
     } catch (e: any) {
       res.status(500).json({ message: e.message });
     }

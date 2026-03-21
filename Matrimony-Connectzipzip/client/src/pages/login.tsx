@@ -8,7 +8,9 @@ import { useToast } from "@/hooks/use-toast";
 import { Phone, KeyRound, ArrowLeft } from "lucide-react";
 import logoPath from "@assets/24_Manai_Telugu_Chettiar_Matrimony_logos_1773042667859.png";
 import PhoneInput from "@/components/phone-input";
+import { sendPhoneOtp, getFirebaseIdToken } from "@/lib/firebase";
 import { apiRequest } from "@/lib/queryClient";
+import type { ConfirmationResult } from "firebase/auth";
 
 const cardStyle = { background: "hsl(0, 55%, 8%)", borderColor: "hsl(43, 40%, 20%)" };
 const inputStyle = { background: "hsl(0, 45%, 12%)", borderColor: "hsl(43, 40%, 22%)", color: "hsl(40, 60%, 88%)" };
@@ -23,24 +25,31 @@ export default function Login() {
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
-  const [demoOtp, setDemoOtp] = useState<string | null>(null);
+  const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
 
   const { toast } = useToast();
   const [, navigate] = useLocation();
   const qc = useQueryClient();
+  const recaptchaContainerId = "recaptcha-login";
 
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     const normalized = phone.trim().replace(/\s+/g, "");
     if (!normalized) return;
+    if (!/^\+[1-9]\d{7,14}$/.test(normalized)) {
+      toast({
+        title: "Invalid phone number",
+        description: "Please include the country code, e.g. +919876543210",
+        variant: "destructive",
+      });
+      return;
+    }
     setLoading(true);
     try {
-      const res = await apiRequest("POST", "/api/auth/send-otp", { phone: normalized });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Failed to send OTP");
+      const result = await sendPhoneOtp(normalized, recaptchaContainerId);
+      setConfirmationResult(result);
       setPhone(normalized);
       setStep("otp");
-      if (data.demoOtp) setDemoOtp(data.demoOtp);
       toast({ title: "OTP Sent!", description: `Verification code sent to ${normalized}` });
     } catch (err: any) {
       toast({ title: "Failed to send OTP", description: err.message, variant: "destructive" });
@@ -51,18 +60,29 @@ export default function Login() {
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!otp.trim()) return;
+    if (!otp.trim() || !confirmationResult) return;
     setLoading(true);
     try {
-      const res = await apiRequest("POST", "/api/auth/verify-otp", { phone, otp: otp.trim() });
+      await confirmationResult.confirm(otp.trim());
+      const idToken = await getFirebaseIdToken();
+
+      const res = await apiRequest("POST", "/api/auth/firebase-phone", {
+        idToken,
+        phone,
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || "Login failed");
+      }
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Login failed");
+      const user = data.user ?? data;
+      qc.setQueryData(["/api/auth/me"], user);
 
-      qc.setQueryData(["/api/auth/me"], data);
-
-      if (data.role === "admin") {
+      if (data.isNewUser) {
+        navigate("/create-profile");
+      } else if (user.role === "admin") {
         navigate("/admin/dashboard");
-      } else if (!data.isProfileComplete) {
+      } else if (!user.isProfileComplete) {
         navigate("/create-profile");
       } else {
         navigate("/home");
@@ -77,11 +97,12 @@ export default function Login() {
   const reset = () => {
     setStep("phone");
     setOtp("");
-    setDemoOtp(null);
+    setConfirmationResult(null);
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4" style={{ background: "hsl(0, 55%, 5%)" }}>
+      <div id={recaptchaContainerId} />
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
@@ -137,11 +158,6 @@ export default function Login() {
                 <p className="text-xs" style={{ color: muted }}>
                   Code sent to <span style={{ color: gold }}>{phone}</span>
                 </p>
-                {demoOtp && (
-                  <p className="text-xs mt-1 px-2 py-1 rounded" style={{ background: "hsl(43, 40%, 15%)", color: gold }}>
-                    Demo OTP: <strong>{demoOtp}</strong>
-                  </p>
-                )}
               </div>
               <form onSubmit={handleVerifyOtp} className="space-y-4">
                 <div className="space-y-1.5">

@@ -1,4 +1,4 @@
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Shield, Users, Star, MessageCircle, Search, Phone } from "lucide-react";
 import logoPath from "@assets/24_Manai_Telugu_Chettiar_Matrimony_logos_1773042667859.png";
@@ -94,7 +94,7 @@ export default function Landing() {
           </div>
 
           <p className="mt-5 text-xs" style={{ color: "hsl(40, 20%, 45%)" }}>
-            Demo: Phone <strong style={{ color: "hsl(43, 70%, 55%)" }}>+919999999999</strong> — OTP will be shown on screen
+            Demo: Phone <strong style={{ color: "hsl(43, 70%, 55%)" }}>+919000000000</strong> · OTP: <strong style={{ color: "hsl(43, 70%, 55%)" }}>123456</strong>
           </p>
         </div>
       </section>
@@ -160,19 +160,34 @@ export default function Landing() {
 
       {/* Footer */}
       <footer className="border-t py-6" style={{ background: "hsl(0, 60%, 4%)", borderColor: "hsl(43, 40%, 15%)" }}>
-        <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="max-w-5xl mx-auto px-4 flex flex-col items-center gap-3">
           <div className="flex items-center gap-2">
             <img src={logoPath} alt="Logo" className="h-6 w-6 object-contain" />
             <span className="text-sm font-semibold" style={{ color: "hsl(43, 70%, 55%)" }}>
               24 Manai Telugu Chettiar Matrimony
             </span>
           </div>
-          <p className="text-xs" style={{ color: "hsl(40, 20%, 40%)" }}>
+          <div className="flex items-center gap-4 flex-wrap justify-center">
+            <Link href="/privacy"
+              className="text-xs underline underline-offset-2 hover:opacity-80 transition-opacity"
+              style={{ color: "hsl(43, 60%, 50%)" }}>
+              Privacy Policy
+            </Link>
+            <span style={{ color: "hsl(40, 20%, 30%)" }}>·</span>
+            <Link href="/terms"
+              className="text-xs underline underline-offset-2 hover:opacity-80 transition-opacity"
+              style={{ color: "hsl(43, 60%, 50%)" }}>
+              Terms of Service
+            </Link>
+            <span style={{ color: "hsl(40, 20%, 30%)" }}>·</span>
+            <button className="text-xs underline underline-offset-2 hover:opacity-80 transition-opacity"
+              style={{ color: "hsl(40, 20%, 40%)" }} onClick={() => navigate("/admin/login")}>
+              Admin Panel
+            </button>
+          </div>
+          <p className="text-xs" style={{ color: "hsl(40, 20%, 35%)" }}>
             © 2026 24 Manai Telugu Chettiar Matrimony. All rights reserved.
           </p>
-          <button className="text-xs underline" style={{ color: "hsl(40, 20%, 40%)" }} onClick={() => navigate("/admin/login")}>
-            Admin Panel
-          </button>
         </div>
       </footer>
     </div>

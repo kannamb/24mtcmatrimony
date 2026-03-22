@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { RELIGIONS, CASTES, EDUCATION_OPTIONS, SALARY_RANGES, LOCATIONS, HEIGHT_OPTIONS, WEIGHT_OPTIONS, EATING_HABITS } from "@shared/schema";
+import { CitySelectInput } from "@/components/city-select-input";
 import { User, Settings as SettingsIcon, Save, LogOut, ChevronRight, Lock, Eye, EyeOff, Phone, Camera, Trash2, ImagePlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PhoneInput from "@/components/phone-input";
@@ -367,12 +368,11 @@ export default function Settings() {
                 </div>
                 <div className="space-y-1.5">
                   <Label>City</Label>
-                  <Select value={form.location} onValueChange={v => set("location", v)}>
-                    <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
-                    <SelectContent>
-                      {LOCATIONS.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  <CitySelectInput
+                    value={form.location}
+                    onChange={v => set("location", v)}
+                    placeholder="Select city"
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label>Height</Label>

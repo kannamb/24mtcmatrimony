@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { ChevronRight, ChevronLeft, User, BookOpen, Briefcase, MapPin, FileText, Camera, CheckCircle, AlertCircle } from "lucide-react";
 import { EDUCATION_OPTIONS, SALARY_RANGES, LOCATIONS, HEIGHT_OPTIONS, WEIGHT_OPTIONS, EATING_HABITS } from "@shared/schema";
+import { CitySelectInput } from "@/components/city-select-input";
 import { cn } from "@/lib/utils";
 import logoPath from "@assets/24_Manai_Telugu_Chettiar_Matrimony_logos_1773042667859.png";
 
@@ -489,15 +490,14 @@ export default function CreateProfile() {
                   <Label style={{ color: "hsl(40, 40%, 70%)" }}>
                     District / City <span style={{ color: "hsl(0, 70%, 60%)" }}>*</span>
                   </Label>
-                  <Select value={form.location} onValueChange={v => set("location", v)}>
-                    <SelectTrigger style={errors.location ? errorInputStyle : inputStyle}
-                      className={errors.location ? "ring-1 ring-red-500" : ""}>
-                      <SelectValue placeholder="Select city" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {LOCATIONS.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                  <CitySelectInput
+                    value={form.location}
+                    onChange={v => set("location", v)}
+                    triggerStyle={errors.location ? errorInputStyle : inputStyle}
+                    inputStyle={inputStyle}
+                    hasError={!!errors.location}
+                    placeholder="Select city"
+                  />
                   <FieldError field="location" />
                 </div>
 

@@ -13,15 +13,36 @@ const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0
 export const auth = getAuth(app);
 
 let recaptchaVerifier: RecaptchaVerifier | null = null;
+let lastContainerId: string | null = null;
 
-export function getRecaptchaVerifier(containerId: string): RecaptchaVerifier {
+export function clearRecaptcha() {
   if (recaptchaVerifier) {
     try {
       recaptchaVerifier.clear();
     } catch {}
     recaptchaVerifier = null;
   }
-  recaptchaVerifier = new RecaptchaVerifier(auth, containerId, { size: "invisible" });
+  if (lastContainerId) {
+    const el = document.getElementById(lastContainerId);
+    if (el) el.innerHTML = "";
+    lastContainerId = null;
+  }
+}
+
+export function getRecaptchaVerifier(containerId: string): RecaptchaVerifier {
+  clearRecaptcha();
+
+  const el = document.getElementById(containerId);
+  if (el) el.innerHTML = "";
+
+  lastContainerId = containerId;
+  recaptchaVerifier = new RecaptchaVerifier(auth, containerId, {
+    size: "invisible",
+    callback: () => {},
+    "expired-callback": () => {
+      clearRecaptcha();
+    },
+  });
   return recaptchaVerifier;
 }
 
@@ -30,7 +51,13 @@ export async function sendPhoneOtp(
   containerId: string
 ): Promise<ConfirmationResult> {
   const verifier = getRecaptchaVerifier(containerId);
-  return signInWithPhoneNumber(auth, phone, verifier);
+  try {
+    const result = await signInWithPhoneNumber(auth, phone, verifier);
+    return result;
+  } catch (err) {
+    clearRecaptcha();
+    throw err;
+  }
 }
 
 export async function getFirebaseIdToken(): Promise<string | null> {

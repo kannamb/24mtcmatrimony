@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { Phone, KeyRound, User, ArrowLeft, Lock, Eye, EyeOff } from "lucide-reac
 import { apiRequest } from "@/lib/queryClient";
 import logoPath from "@assets/24_Manai_Telugu_Chettiar_Matrimony_logos_1773042667859.png";
 import PhoneInput from "@/components/phone-input";
-import { sendPhoneOtp, getFirebaseIdToken } from "@/lib/firebase";
+import { sendPhoneOtp, getFirebaseIdToken, clearRecaptcha } from "@/lib/firebase";
 import type { ConfirmationResult } from "firebase/auth";
 
 type Step = "details" | "otp";
@@ -32,6 +32,10 @@ export default function Register() {
   const qc = useQueryClient();
 
   const recaptchaContainerId = "recaptcha-register";
+
+  useEffect(() => {
+    return () => { clearRecaptcha(); };
+  }, []);
 
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();

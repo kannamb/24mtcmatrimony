@@ -27,6 +27,7 @@ export default function Register() {
   const [otp, setOtp] = useState("");
   const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
   const [loading, setLoading] = useState(false);
+  const [countdown, setCountdown] = useState(0);
   const { toast } = useToast();
   const [, navigate] = useLocation();
   const qc = useQueryClient();
@@ -36,6 +37,12 @@ export default function Register() {
   useEffect(() => {
     return () => { clearRecaptcha(); };
   }, []);
+
+  useEffect(() => {
+    if (countdown <= 0) return;
+    const t = setTimeout(() => setCountdown(c => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [countdown]);
 
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,9 +66,25 @@ export default function Register() {
       setConfirmationResult(result);
       setPhone(normalizedPhone);
       setStep("otp");
+      setCountdown(60);
       toast({ title: "OTP Sent!", description: `Verification code sent to ${normalizedPhone}` });
     } catch (err: any) {
       toast({ title: "Failed to send OTP", description: err.message, variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResend = async () => {
+    setOtp("");
+    setLoading(true);
+    try {
+      const result = await sendPhoneOtp(phone, recaptchaContainerId);
+      setConfirmationResult(result);
+      setCountdown(60);
+      toast({ title: "OTP Resent!", description: `New code sent to ${phone}` });
+    } catch (err: any) {
+      toast({ title: "Failed to resend OTP", description: err.message, variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -216,8 +239,30 @@ export default function Register() {
                       className="pl-9 text-center text-lg tracking-widest font-bold" maxLength={6}
                       style={inputStyle} autoFocus />
                   </div>
+                  <div className="flex items-center justify-between pt-1">
+                    {countdown > 0 ? (
+                      <p className="text-xs" style={{ color: "hsl(40, 20%, 52%)" }}>
+                        Code expires in{" "}
+                        <span style={{ color: countdown <= 10 ? "hsl(0,70%,60%)" : "hsl(43, 85%, 52%)" }}>
+                          {countdown}s
+                        </span>
+                      </p>
+                    ) : (
+                      <p className="text-xs" style={{ color: "hsl(0,70%,60%)" }}>OTP expired</p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleResend}
+                      disabled={loading || countdown > 0}
+                      className="text-xs font-medium underline underline-offset-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                      style={{ color: "hsl(43, 70%, 60%)" }}
+                    >
+                      {loading ? "Sending..." : "Resend OTP"}
+                    </button>
+                  </div>
                 </div>
-                <Button type="submit" className="w-full font-bold" disabled={loading || otp.length !== 6}
+                <Button type="submit" className="w-full font-bold"
+                  disabled={loading || otp.length !== 6 || countdown === 0}
                   style={{ background: gold, color: "hsl(0, 60%, 5%)" }}>
                   <KeyRound className="w-4 h-4 mr-2" />
                   {loading ? "Creating Account..." : "Verify & Create Account"}

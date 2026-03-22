@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { LOCATIONS } from "@shared/schema";
@@ -25,12 +26,17 @@ export function CitySelectInput({
   placeholder = "Select city",
   triggerClassName = "",
 }: CitySelectInputProps) {
-  const isCustom = value !== "" && !PRESET_LOCATIONS.includes(value);
+  const { data: allCities = PRESET_LOCATIONS } = useQuery<string[]>({
+    queryKey: ["/api/cities"],
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const isCustom = value !== "" && !allCities.includes(value);
   const [selectVal, setSelectVal] = useState(isCustom ? "Other" : value);
   const [customCity, setCustomCity] = useState(isCustom ? value : "");
 
   useEffect(() => {
-    const nowCustom = value !== "" && !PRESET_LOCATIONS.includes(value);
+    const nowCustom = value !== "" && !allCities.includes(value);
     if (nowCustom) {
       setSelectVal("Other");
       setCustomCity(value);
@@ -38,7 +44,7 @@ export function CitySelectInput({
       setSelectVal(value);
       setCustomCity("");
     }
-  }, [value]);
+  }, [value, allCities]);
 
   const handleSelectChange = (v: string) => {
     setSelectVal(v);
@@ -66,7 +72,7 @@ export function CitySelectInput({
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
-          {PRESET_LOCATIONS.map(l => (
+          {allCities.map(l => (
             <SelectItem key={l} value={l}>{l}</SelectItem>
           ))}
           <SelectItem value="Other">Other (type your city)</SelectItem>

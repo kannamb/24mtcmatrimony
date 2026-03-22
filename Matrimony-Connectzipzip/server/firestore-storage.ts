@@ -415,6 +415,19 @@ export class FirestoreStorage implements IStorage {
     };
   }
 
+  // ---- Custom Cities ----
+  async addCustomCity(city: string): Promise<void> {
+    const trimmed = city.trim();
+    if (!trimmed) return;
+    const docId = trimmed.toLowerCase().replace(/[^a-z0-9]/g, "_");
+    await db().collection("customCities").doc(docId).set({ name: trimmed }, { merge: true });
+  }
+
+  async getCustomCities(): Promise<string[]> {
+    const snap = await db().collection("customCities").orderBy("name").get();
+    return snap.docs.map(d => d.data().name as string);
+  }
+
   // ---- Seed helper (no-op for Firestore — seed separately) ----
   seedUser(_user: User) {}
   seedInterest(_interest: Interest) {}

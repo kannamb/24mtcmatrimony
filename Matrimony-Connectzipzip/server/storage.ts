@@ -66,6 +66,10 @@ export interface IStorage {
   getFavourites(userId: string): Promise<(Favourite & { user: User })[]>;
   isFavourite(userId: string, favUserId: string): Promise<boolean>;
 
+  // Custom cities
+  addCustomCity(city: string): Promise<void>;
+  getCustomCities(): Promise<string[]>;
+
   // Admin
   getAdminUser(): Promise<User | undefined>;
 
@@ -93,6 +97,15 @@ export class MemStorage implements IStorage {
   private reports: Map<string, Report> = new Map();
   private favourites: Map<string, Favourite> = new Map();
   private otps: Map<string, OtpRecord> = new Map();
+  private customCities: Set<string> = new Set();
+
+  async addCustomCity(city: string): Promise<void> {
+    this.customCities.add(city.trim());
+  }
+
+  async getCustomCities(): Promise<string[]> {
+    return Array.from(this.customCities);
+  }
 
   async getUserByPhone(phone: string): Promise<User | undefined> {
     const normalized = phone.replace(/\s/g, "");

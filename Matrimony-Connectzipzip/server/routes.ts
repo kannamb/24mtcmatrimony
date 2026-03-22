@@ -7,6 +7,7 @@ import {
   insertMessageSchema, insertReportSchema,
   insertFavouriteSchema,
   type User,
+  LOCATIONS,
 } from "@shared/schema";
 import { z } from "zod";
 import { getAdminAuth, isFirebaseAdminReady } from "./firebase-admin";
@@ -258,6 +259,19 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     res.json(safeUser(user));
   });
 
+  // ---- CITIES ----
+
+  app.get("/api/cities", async (_req, res) => {
+    try {
+      const customCities = await storage.getCustomCities();
+      const preset = LOCATIONS.filter(l => l !== "Other");
+      const merged = Array.from(new Set([...preset, ...customCities])).sort((a, b) => a.localeCompare(b));
+      res.json(merged);
+    } catch (e: any) {
+      res.status(500).json({ message: e.message });
+    }
+  });
+
   // ---- PROFILE ROUTES ----
 
   app.put("/api/profile", requireAuth, async (req, res) => {
@@ -271,6 +285,13 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         isApproved: !!isComplete,
       });
       if (!updated) return res.status(404).json({ message: "User not found" });
+      // Persist custom city so future users see it in the dropdown
+      if (updates.location) {
+        const presetSet = new Set(LOCATIONS);
+        if (!presetSet.has(updates.location)) {
+          await storage.addCustomCity(updates.location);
+        }
+      }
       res.json(safeUser(updated));
     } catch (e: any) {
       res.status(500).json({ message: e.message });

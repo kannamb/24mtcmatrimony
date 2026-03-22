@@ -67,7 +67,7 @@ All paid plans are activated immediately upon successful payment processing thro
 • Once a plan is activated and you have accessed the premium features, the subscription is considered consumed and is non-refundable for that period.
 • If you cancel before your plan is activated or within 24 hours of payment and have not used any premium features, you may be eligible for a full refund (see Section 3).
 
-To cancel, please email support@24mtcmatrimony.co.in with your registered mobile number and Razorpay Payment ID.`,
+To cancel, please email 24manaiteluguchettiyargal@gmail.com with your registered mobile number and Razorpay Payment ID.`,
           },
           {
             title: "3. Refund Eligibility",
@@ -90,7 +90,7 @@ To cancel, please email support@24mtcmatrimony.co.in with your registered mobile
             title: "4. How to Request a Refund",
             content: `To initiate a refund request, please follow these steps:
 
-Step 1: Email us at support@24mtcmatrimony.co.in within 7 days of the transaction
+Step 1: Email us at 24manaiteluguchettiyargal@gmail.com within 7 days of the transaction
 Step 2: Use the subject line: "Refund Request – [Your Mobile Number]"
 Step 3: Include the following in your email:
    • Your registered mobile number
@@ -116,7 +116,7 @@ Refund timelines depend on your bank or payment provider and are outside our dir
             content: `If you have been charged more than once for the same order due to a technical error or network issue:
 • Do not attempt the payment again
 • Note the Razorpay Payment ID(s) from your bank statement
-• Contact us immediately at support@24mtcmatrimony.co.in
+• Contact us immediately at 24manaiteluguchettiyargal@gmail.com
 
 We will verify both transactions and issue a full refund for the duplicate charge within 5–7 business days.`,
           },
@@ -143,8 +143,8 @@ We will verify both transactions and issue a full refund for the duplicate charg
             content: `For all refund-related queries, please reach out to:
 
 24 Manai Telugu Chettiar Matrimony
-Email: support@24mtcmatrimony.co.in
-Phone / WhatsApp: +91 90000 00000
+Email: 24manaiteluguchettiyargal@gmail.com
+Phone / WhatsApp: +91 89033 03211
 Address: Chennai, Tamil Nadu, India – 600001
 Support Hours: Monday to Saturday, 9:00 AM – 6:00 PM IST
 

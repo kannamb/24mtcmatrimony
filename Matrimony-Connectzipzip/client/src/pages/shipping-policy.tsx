@@ -95,8 +95,8 @@ If you believe you have not received what you paid for, please refer to our Canc
             content: `For any issues related to activation of your subscription or access to paid features, please contact us:
 
 24 Manai Telugu Chettiar Matrimony
-Email: support@24mtcmatrimony.co.in
-Website: 24mtcmatrimony.co.in
+Email: 24manaiteluguchettiyargal@gmail.com
+Phone / WhatsApp: +91 89033 03211
 Response time: Within 24–48 business hours`,
           },
         ].map(section => (

@@ -116,8 +116,8 @@ You must not upload content that is obscene, defamatory, discriminatory, or infr
             content: `If you have any questions or concerns about these Terms of Service, please contact us at:
 
 24 Manai Telugu Chettiar Matrimony
-Email: support@24manaitelugumatrimony.com
-Platform: Available through your registered account`,
+Email: 24manaiteluguchettiyargal@gmail.com
+Phone / WhatsApp: +91 89033 03211`,
           },
         ].map(section => (
           <section key={section.title} className="space-y-2">

@@ -45,13 +45,13 @@ export default function ContactUs() {
             {
               icon: <Mail className="w-5 h-5" style={{ color: "hsl(43, 85%, 55%)" }} />,
               label: "Email Support",
-              value: "support@24mtcmatrimony.co.in",
+              value: "24manaiteluguchettiyargal@gmail.com",
               sub: "For general queries, account issues & refund requests",
             },
             {
               icon: <Phone className="w-5 h-5" style={{ color: "hsl(43, 85%, 55%)" }} />,
               label: "Phone / WhatsApp",
-              value: "+91 90000 00000",
+              value: "+91 89033 03211",
               sub: "Monday to Saturday, 9:00 AM – 6:00 PM IST",
             },
             {

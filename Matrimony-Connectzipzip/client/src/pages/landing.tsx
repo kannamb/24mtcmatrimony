@@ -164,18 +164,23 @@ export default function Landing() {
               24 Manai Telugu Chettiar Matrimony
             </span>
           </div>
-          <div className="flex items-center gap-4 flex-wrap justify-center">
-            <Link href="/privacy"
-              className="text-xs underline underline-offset-2 hover:opacity-80 transition-opacity"
-              style={{ color: "hsl(43, 60%, 50%)" }}>
-              Privacy Policy
-            </Link>
-            <span style={{ color: "hsl(40, 20%, 30%)" }}>·</span>
-            <Link href="/terms"
-              className="text-xs underline underline-offset-2 hover:opacity-80 transition-opacity"
-              style={{ color: "hsl(43, 60%, 50%)" }}>
-              Terms of Service
-            </Link>
+          <div className="flex items-center gap-3 flex-wrap justify-center">
+            {[
+              { href: "/terms", label: "Terms & Conditions" },
+              { href: "/privacy", label: "Privacy Policy" },
+              { href: "/shipping-policy", label: "Shipping Policy" },
+              { href: "/contact", label: "Contact Us" },
+              { href: "/cancellation-refunds", label: "Cancellation & Refunds" },
+            ].map((link, i, arr) => (
+              <span key={link.href} className="flex items-center gap-3">
+                <Link href={link.href}
+                  className="text-xs underline underline-offset-2 hover:opacity-80 transition-opacity"
+                  style={{ color: "hsl(43, 60%, 50%)" }}>
+                  {link.label}
+                </Link>
+                {i < arr.length - 1 && <span style={{ color: "hsl(40, 20%, 30%)" }}>·</span>}
+              </span>
+            ))}
             <span style={{ color: "hsl(40, 20%, 30%)" }}>·</span>
             <button className="text-xs underline underline-offset-2 hover:opacity-80 transition-opacity"
               style={{ color: "hsl(40, 20%, 40%)" }} onClick={() => navigate("/admin/login")}>

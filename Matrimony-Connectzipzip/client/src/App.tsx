@@ -30,6 +30,9 @@ import AdminNotifications from "@/pages/admin/notifications";
 import AdminSettings from "@/pages/admin/settings";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
+import ShippingPolicy from "@/pages/shipping-policy";
+import ContactUs from "@/pages/contact";
+import CancellationRefunds from "@/pages/cancellation-refunds";
 import NotFound from "@/pages/not-found";
 // User app layout with sidebar
 function UserLayout({ children }: { children: React.ReactNode }) {
@@ -140,6 +143,9 @@ function Router() {
       <Route path="/register" component={Register} />
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms" component={TermsOfService} />
+      <Route path="/shipping-policy" component={ShippingPolicy} />
+      <Route path="/contact" component={ContactUs} />
+      <Route path="/cancellation-refunds" component={CancellationRefunds} />
       <Route path="/admin/login" component={AdminLogin} />
 
       {/* User routes (protected) */}

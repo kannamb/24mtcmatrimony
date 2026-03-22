@@ -93,9 +93,6 @@ export default function Landing() {
             </Button>
           </div>
 
-          <p className="mt-5 text-xs" style={{ color: "hsl(40, 20%, 45%)" }}>
-            Demo: Phone <strong style={{ color: "hsl(43, 70%, 55%)" }}>+919000000000</strong> · OTP: <strong style={{ color: "hsl(43, 70%, 55%)" }}>123456</strong>
-          </p>
         </div>
       </section>
 

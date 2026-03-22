@@ -5,15 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Phone, KeyRound, ArrowLeft, FlaskConical } from "lucide-react";
+import { Phone, KeyRound, ArrowLeft } from "lucide-react";
 import logoPath from "@assets/24_Manai_Telugu_Chettiar_Matrimony_logos_1773042667859.png";
 import PhoneInput from "@/components/phone-input";
 import { sendPhoneOtp, getFirebaseIdToken } from "@/lib/firebase";
 import { apiRequest } from "@/lib/queryClient";
 import type { ConfirmationResult } from "firebase/auth";
-
-const DEMO_PHONE = "+919000000000";
-const DEMO_OTP = "123456";
 
 const cardStyle = { background: "hsl(0, 55%, 8%)", borderColor: "hsl(43, 40%, 20%)" };
 const inputStyle = { background: "hsl(0, 45%, 12%)", borderColor: "hsl(43, 40%, 22%)", color: "hsl(40, 60%, 88%)" };
@@ -120,33 +117,6 @@ export default function Login() {
           <p className="text-sm" style={{ color: "hsl(40, 40%, 60%)" }}>Matrimony</p>
         </div>
 
-        {/* Demo credentials banner */}
-        <div className="rounded-xl border px-4 py-3 mb-3 flex items-start gap-3"
-          style={{ background: "hsl(43, 60%, 10%)", borderColor: "hsl(43, 60%, 25%)" }}>
-          <FlaskConical className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: gold }} />
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold mb-1" style={{ color: gold }}>Demo Credentials</p>
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <p className="text-xs" style={{ color: "hsl(40, 40%, 65%)" }}>
-                  Phone: <span className="font-mono font-bold" style={{ color: goldText }}>{DEMO_PHONE}</span>
-                </p>
-                <p className="text-xs" style={{ color: "hsl(40, 40%, 65%)" }}>
-                  OTP: <span className="font-mono font-bold" style={{ color: goldText }}>{DEMO_OTP}</span>
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPhone(DEMO_PHONE)}
-                className="text-xs px-2.5 py-1 rounded-lg font-semibold flex-shrink-0"
-                style={{ background: "hsl(43, 70%, 22%)", color: gold, border: "1px solid hsl(43,50%,35%)" }}
-              >
-                Use Demo
-              </button>
-            </div>
-          </div>
-        </div>
-
         <div className="rounded-2xl border p-6" style={cardStyle}>
           {step === "phone" ? (
             <>
@@ -189,27 +159,6 @@ export default function Login() {
                   Code sent to <span style={{ color: gold }}>{phone}</span>
                 </p>
               </div>
-
-              {/* Demo OTP hint */}
-              {phone === DEMO_PHONE && (
-                <div className="rounded-lg border px-3 py-2 mb-4 flex items-center justify-between gap-2"
-                  style={{ background: "hsl(43, 60%, 10%)", borderColor: "hsl(43, 60%, 25%)" }}>
-                  <div className="flex items-center gap-2">
-                    <FlaskConical className="w-3.5 h-3.5 flex-shrink-0" style={{ color: gold }} />
-                    <p className="text-xs" style={{ color: "hsl(40, 40%, 65%)" }}>
-                      Demo OTP: <span className="font-mono font-bold text-sm" style={{ color: goldText }}>{DEMO_OTP}</span>
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setOtp(DEMO_OTP)}
-                    className="text-xs px-2 py-0.5 rounded font-semibold flex-shrink-0"
-                    style={{ background: "hsl(43, 70%, 22%)", color: gold, border: "1px solid hsl(43,50%,35%)" }}
-                  >
-                    Fill
-                  </button>
-                </div>
-              )}
 
               <form onSubmit={handleVerifyOtp} className="space-y-4">
                 <div className="space-y-1.5">

@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { RELIGIONS, CASTES, EDUCATION_OPTIONS, SALARY_RANGES, LOCATIONS, HEIGHT_OPTIONS, WEIGHT_OPTIONS, EATING_HABITS } from "@shared/schema";
+import { RELIGIONS, CASTES, EDUCATION_OPTIONS, SALARY_RANGES, LOCATIONS, HEIGHT_OPTIONS, WEIGHT_OPTIONS, EATING_HABITS, MANAI_LIST } from "@shared/schema";
 import { CitySelectInput } from "@/components/city-select-input";
 import { User, Settings as SettingsIcon, Save, LogOut, ChevronRight, Lock, Eye, EyeOff, Phone, Camera, Trash2, ImagePlus } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -38,6 +38,7 @@ export default function Settings() {
     religion: user?.religion || "",
     caste: user?.caste || "",
     subcaste: user?.subcaste || "",
+    manai: user?.manai || "",
     education: user?.education || "",
     occupation: user?.occupation || "",
     salary: user?.salary || "",
@@ -345,6 +346,15 @@ export default function Settings() {
                   </Select>
                 </div>
                 <div className="space-y-1.5">
+                  <Label>Sub Caste / Veedu</Label>
+                  <Select value={form.manai} onValueChange={v => set("manai", v)}>
+                    <SelectTrigger><SelectValue placeholder="Select Veedu" /></SelectTrigger>
+                    <SelectContent>
+                      {MANAI_LIST.map(v => <SelectItem key={v} value={v}>{v}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-1.5">
                   <Label>Education</Label>
                   <Select value={form.education} onValueChange={v => set("education", v)}>
                     <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
@@ -460,12 +470,11 @@ export default function Settings() {
                 <Input value={user?.phone || ""} disabled className="bg-muted" />
                 <p className="text-xs text-muted-foreground">Login is via OTP or password to this number</p>
               </div>
-              {user?.manai && (
-                <div className="space-y-1.5">
-                  <Label>Veedu</Label>
-                  <Input value={user.manai} disabled className="bg-muted" />
-                </div>
-              )}
+              <div className="space-y-1.5">
+                <Label>Sub Caste / Veedu</Label>
+                <Input value={user?.manai || "Not set"} disabled className="bg-muted" />
+                <p className="text-xs text-muted-foreground">Edit your Veedu in the Edit Profile section above</p>
+              </div>
             </div>
           )}
         </div>

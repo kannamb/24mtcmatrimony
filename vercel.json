@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "buildCommand": "npm --prefix Matrimony-Connectzipzip install --legacy-peer-deps && npm --prefix Matrimony-Connectzipzip run build",
+  "outputDirectory": "Matrimony-Connectzipzip/dist/public",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api" },
+    { "source": "/:path*", "destination": "/index.html" }
+  ]
+}
